@@ -18,7 +18,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'shogo82148/actions-commit-and-create-pr@v1.1.4'
         - 'shogo82148/actions-github-app-token@v1.3.4'
-        - 'shogo82148/actions-setup-perl@v1.44.5'
+        - 'shogo82148/actions-setup-perl@v1.44.6'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -55,8 +55,8 @@ dependencies:
         commit: 'sha1-00bcea4c99db34944ac2be5ce4b0bd004794b19e'
         owner_id: 1157344
         repo_id: 505174399
-    'shogo82148/actions-setup-perl@v1.44.5':
-        ref: 'v1.44.5'
-        commit: 'sha1-eebc5c886de14ebbfcd2493d49a12007d2c30477'
+    'shogo82148/actions-setup-perl@v1.44.6':
+        ref: 'v1.44.6'
+        commit: 'sha1-5ea674d4659deeadfc66a192e90a239404c012f2'
         owner_id: 1157344
         repo_id: 205511355
