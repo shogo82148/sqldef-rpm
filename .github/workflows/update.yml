@@ -31,3 +31,4 @@ jobs:
         with:
           github-token: ${{ steps.generate.outputs.token }}
           commit-message: bump sqldef v${{ steps.update.outputs.latest-version }}
+          close-superseded: true

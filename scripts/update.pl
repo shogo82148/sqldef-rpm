@@ -32,8 +32,9 @@ $build_sh =~ /VERSION=(\d+\.\d+\.\d+)/ or die "failed to parse VERSION from buil
 my $current_version = $1;
 say STDERR "current version: $current_version";
 
-my $latest_version = `gh release view --repo sqldef/sqldef --template '{{ .name }}' --json name`;
-$latest_version =~ s/^v//;
+my $release = `gh release view --repo sqldef/sqldef --template '{{ .name }} {{ .publishedAt }}' --json name,publishedAt`;
+$release =~ /\Av?(\d+\.\d+\.\d+) (\d{4})-(\d{2})-(\d{2})T/ or die "failed to parse the latest release: $release";
+my ($latest_version, $year, $month, $day) = ($1, $2, $3, $4);
 say STDERR "latest version: $latest_version";
 set_output('latest-version', $latest_version);
 
@@ -53,7 +54,9 @@ my $spec = slurp("$FindBin::Bin/../rpmbuild/SPECS/sqldef.spec");
 $spec =~ s/Version:\s+\d+\.\d+\.\d+/Version: $latest_version/;
 $spec =~ s/Release:\s+\d+/Release: 1/;
 setlocale(LC_TIME, "C");
-my $date = strftime "%a %b %d %Y", localtime;
+# use the release date instead of today, so that the same version always generates the same changes.
+# otherwise actions-commit-and-create-pr can't detect duplicated pull requests.
+my $date = strftime "%a %b %d %Y", 0, 0, 0, $day, $month - 1, $year - 1900;
 my $changelog = <<"END";
 %changelog
 * $date ICHINOSE Shogo <shogo82148\@gmail.com> - ${latest_version}-1
