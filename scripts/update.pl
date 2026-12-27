@@ -19,6 +19,11 @@ sub spew($file, $content) {
     open my $fh, ">", "$file.tmp$$" or die "failed to open $file: $!";
     print $fh $content;
     close $fh or die "failed to close $file: $!";
+
+    # rename replaces the original file, so carry over its permissions (e.g. the executable bit)
+    if (my @stat = stat $file) {
+        chmod $stat[2] & 07777, "$file.tmp$$" or die "failed to chmod $file.tmp$$: $!";
+    }
     rename "$file.tmp$$", $file or die "failed to rename $file.tmp$$ to $file: $!";
 }
 
